@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b9d4ba73cdc1cf2be18812c526c88923 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ardhi/Leaflet.MousePosition/src/L.Control.MousePosition.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-minimap/3.6.1/Control.MiniMap.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-textpath@1.2.3/leaflet.textpath.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="
+        position: fixed;
+        top: 18px; left: 18px;
+        z-index: 9999;
+        background: rgba(255,255,255,0.95);
+        padding: 10px 12px;
+        border-radius: 12px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+        border: 1px solid #ddd;
+        font-size: 14px;
+        max-width: 340px;
+    ">
+        <div style="font-weight:800; font-size:15px; margin-bottom:4px;">DQN — 2000 episodes</div>
+        <div><b>Stops:</b> 20</div>
+        <div><b>Length:</b> 56.82 km</div>
+        <div><b>Runtime:</b> 82.13 s</div>
+        <div style="margin-top:6px; font-size:12px; color:#444;">
+            Markers show visiting order (#1..#N). Start/Finish is pinned.
+        </div>
+    </div>
+    
+    
+            <div class="folium-map" id="map_b9d4ba73cdc1cf2be18812c526c88923" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b9d4ba73cdc1cf2be18812c526c88923 = L.map(
+                "map_b9d4ba73cdc1cf2be18812c526c88923",
+                {
+                    center: [40.18127155303955, 44.51594257354736],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+
+            
+
+        
+    
+            var tile_layer_8675e934b74465b9562bf23852660664 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_8675e934b74465b9562bf23852660664.addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var tile_layer_f863cd796d13ae832022c1f57f11de64 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f863cd796d13ae832022c1f57f11de64.addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var tile_layer_2f1dacb705ab6600d479633aabe1c659 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_2f1dacb705ab6600d479633aabe1c659.addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topright",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var measure_control_fad51186eeea3dbb24aa18b954965e5a = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_b9d4ba73cdc1cf2be18812c526c88923.addControl(measure_control_fad51186eeea3dbb24aa18b954965e5a);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            var mouse_position_875575f565289bb382fa6c1125a267d1 = new L.Control.MousePosition(
+                {
+  "position": "bottomright",
+  "separator": " | ",
+  "emptyString": "Unavailable",
+  "lngFirst": false,
+  "numDigits": 6,
+  "prefix": "",
+}
+            );
+            mouse_position_875575f565289bb382fa6c1125a267d1.options["latFormatter"] =
+                undefined;
+            mouse_position_875575f565289bb382fa6c1125a267d1.options["lngFormatter"] =
+                undefined;
+            map_b9d4ba73cdc1cf2be18812c526c88923.addControl(mouse_position_875575f565289bb382fa6c1125a267d1);
+        
+    
+            var tile_layer_1063f9a90a7e7e7a38b6835579a35fad = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors", "detect_retina": false, "max_native_zoom": 19, "max_zoom": 19, "min_zoom": 0, "no_wrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            );
+            var mini_map_e8f76436006588d728a23d38cbaaaea3 = new L.Control.MiniMap(
+                tile_layer_1063f9a90a7e7e7a38b6835579a35fad,
+                {
+  "position": "bottomright",
+  "width": 150,
+  "height": 150,
+  "collapsedWidth": 25,
+  "collapsedHeight": 25,
+  "zoomLevelOffset": -5,
+  "centerFixed": false,
+  "zoomAnimation": false,
+  "toggleDisplay": true,
+  "autoToggleDisplay": false,
+  "minimized": false,
+}
+            );
+            map_b9d4ba73cdc1cf2be18812c526c88923.addControl(mini_map_e8f76436006588d728a23d38cbaaaea3);
+        
+    
+            var marker_c670505d5d22ecbbeda4e3f28d44587c = L.marker(
+                [40.17802429199219, 44.51287841796875],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var icon_62d09dd1d7af4e14e54baf3b30c2a096 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "play",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_833c0d925e5396bc819045a2955a006b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1cdcf8f1801d96bd523960262d3a4ba = $(`<div id="html_b1cdcf8f1801d96bd523960262d3a4ba" style="width: 100.0%; height: 100.0%;">#1 | idx=0 | Republic Square, Yerevan, Armenia<br><b>START / FINISH</b></div>`)[0];
+                popup_833c0d925e5396bc819045a2955a006b.setContent(html_b1cdcf8f1801d96bd523960262d3a4ba);
+            
+        
+
+        marker_c670505d5d22ecbbeda4e3f28d44587c.bindPopup(popup_833c0d925e5396bc819045a2955a006b)
+        ;
+
+        
+    
+    
+            marker_c670505d5d22ecbbeda4e3f28d44587c.bindTooltip(
+                `<div>
+                     START / FINISH
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c670505d5d22ecbbeda4e3f28d44587c.setIcon(icon_62d09dd1d7af4e14e54baf3b30c2a096);
+            
+    
+            var marker_97e764f7a0f15f5089bd468e00529558 = L.marker(
+                [40.17802429199219, 44.51287841796875],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var icon_98a21b128ae375f0fbe45a1e61864f68 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "flag-checkered",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dcc095913c96d35b8f91d2ede4cf3eee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c05c85acc590d86279efb045414819d7 = $(`<div id="html_c05c85acc590d86279efb045414819d7" style="width: 100.0%; height: 100.0%;">FINISH</div>`)[0];
+                popup_dcc095913c96d35b8f91d2ede4cf3eee.setContent(html_c05c85acc590d86279efb045414819d7);
+            
+        
+
+        marker_97e764f7a0f15f5089bd468e00529558.bindPopup(popup_dcc095913c96d35b8f91d2ede4cf3eee)
+        ;
+
+        
+    
+    
+            marker_97e764f7a0f15f5089bd468e00529558.bindTooltip(
+                `<div>
+                     FINISH
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_97e764f7a0f15f5089bd468e00529558.setIcon(icon_98a21b128ae375f0fbe45a1e61864f68);
+            
+    
+            var marker_949194137e9965842e118e4bfd008f4c = L.marker(
+                [40.17851257324219, 44.51386260986328],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_46f6598fdc0704ee7349e17d16af964c = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e2\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_f95687e8a99d5eabae8cd53baa2b6467 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_54a5212684bf872f99f2792f38fdc4ec = $(`<div id="html_54a5212684bf872f99f2792f38fdc4ec" style="width: 100.0%; height: 100.0%;">#2 | idx=17 | History Museum of Armenia, Yerevan, Armenia</div>`)[0];
+                popup_f95687e8a99d5eabae8cd53baa2b6467.setContent(html_54a5212684bf872f99f2792f38fdc4ec);
+            
+        
+
+        marker_949194137e9965842e118e4bfd008f4c.bindPopup(popup_f95687e8a99d5eabae8cd53baa2b6467)
+        ;
+
+        
+    
+    
+            marker_949194137e9965842e118e4bfd008f4c.bindTooltip(
+                `<div>
+                     #2 | idx=17 | History Museum of Armenia, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_949194137e9965842e118e4bfd008f4c.setIcon(div_icon_46f6598fdc0704ee7349e17d16af964c);
+            
+    
+            var marker_13a47ddf86096e8c732e9dfd343b81de = L.marker(
+                [40.17882537841797, 44.514286041259766],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_cc928c87926a7404daf97d5d46401e8a = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e3\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_f2f207bd57fa861599f7d5960ceb1d3f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74311f1ee17b569d31c694b6f170641f = $(`<div id="html_74311f1ee17b569d31c694b6f170641f" style="width: 100.0%; height: 100.0%;">#3 | idx=16 | National Gallery of Armenia, Yerevan, Armenia</div>`)[0];
+                popup_f2f207bd57fa861599f7d5960ceb1d3f.setContent(html_74311f1ee17b569d31c694b6f170641f);
+            
+        
+
+        marker_13a47ddf86096e8c732e9dfd343b81de.bindPopup(popup_f2f207bd57fa861599f7d5960ceb1d3f)
+        ;
+
+        
+    
+    
+            marker_13a47ddf86096e8c732e9dfd343b81de.bindTooltip(
+                `<div>
+                     #3 | idx=16 | National Gallery of Armenia, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_13a47ddf86096e8c732e9dfd343b81de.setIcon(div_icon_cc928c87926a7404daf97d5d46401e8a);
+            
+    
+            var marker_53abeca2b9d6ab31eb5caaf008bc4e78 = L.marker(
+                [40.18068313598633, 44.51451873779297],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_e6301107f5f9eeee67c448d9947114f2 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e4\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_f09e5c9dcc4ddc451eb8c54dd463a5a5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3cf727e0fc74fb42b45c2db683607a8 = $(`<div id="html_d3cf727e0fc74fb42b45c2db683607a8" style="width: 100.0%; height: 100.0%;">#4 | idx=9 | Northern Avenue, Yerevan, Armenia</div>`)[0];
+                popup_f09e5c9dcc4ddc451eb8c54dd463a5a5.setContent(html_d3cf727e0fc74fb42b45c2db683607a8);
+            
+        
+
+        marker_53abeca2b9d6ab31eb5caaf008bc4e78.bindPopup(popup_f09e5c9dcc4ddc451eb8c54dd463a5a5)
+        ;
+
+        
+    
+    
+            marker_53abeca2b9d6ab31eb5caaf008bc4e78.bindTooltip(
+                `<div>
+                     #4 | idx=9 | Northern Avenue, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_53abeca2b9d6ab31eb5caaf008bc4e78.setIcon(div_icon_e6301107f5f9eeee67c448d9947114f2);
+            
+    
+            var marker_1efd922177964a8d3d9efcd4e1ef3a0b = L.marker(
+                [40.18451690673828, 44.515785217285156],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_f9c81bb0bbe1ce8b70a45a6404215dea = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e5\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_7b4ebb4c2b9ea17375dbb54df2e38664 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_250e326c3ea9ffe452c3095608ec4eab = $(`<div id="html_250e326c3ea9ffe452c3095608ec4eab" style="width: 100.0%; height: 100.0%;">#5 | idx=18 | Swan Lake, Yerevan, Armenia</div>`)[0];
+                popup_7b4ebb4c2b9ea17375dbb54df2e38664.setContent(html_250e326c3ea9ffe452c3095608ec4eab);
+            
+        
+
+        marker_1efd922177964a8d3d9efcd4e1ef3a0b.bindPopup(popup_7b4ebb4c2b9ea17375dbb54df2e38664)
+        ;
+
+        
+    
+    
+            marker_1efd922177964a8d3d9efcd4e1ef3a0b.bindTooltip(
+                `<div>
+                     #5 | idx=18 | Swan Lake, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_1efd922177964a8d3d9efcd4e1ef3a0b.setIcon(div_icon_f9c81bb0bbe1ce8b70a45a6404215dea);
+            
+    
+            var marker_eb010e4e39b56a57ca1bc7f1f84a4be8 = L.marker(
+                [40.18659973144531, 44.515201568603516],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_09134e35651a7e8932a8be121482f4a5 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e6\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_7cf44aa867fd2648b3beb66fb28b5ba0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b2039706585bd01e0ef7fbe007fe3a6b = $(`<div id="html_b2039706585bd01e0ef7fbe007fe3a6b" style="width: 100.0%; height: 100.0%;">#6 | idx=3 | Yerevan Opera Theatre, Yerevan, Armenia</div>`)[0];
+                popup_7cf44aa867fd2648b3beb66fb28b5ba0.setContent(html_b2039706585bd01e0ef7fbe007fe3a6b);
+            
+        
+
+        marker_eb010e4e39b56a57ca1bc7f1f84a4be8.bindPopup(popup_7cf44aa867fd2648b3beb66fb28b5ba0)
+        ;
+
+        
+    
+    
+            marker_eb010e4e39b56a57ca1bc7f1f84a4be8.bindTooltip(
+                `<div>
+                     #6 | idx=3 | Yerevan Opera Theatre, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_eb010e4e39b56a57ca1bc7f1f84a4be8.setIcon(div_icon_09134e35651a7e8932a8be121482f4a5);
+            
+    
+            var marker_a48db9cda98bed096be4ee55c88f0658 = L.marker(
+                [40.17462921142578, 44.5200080871582],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_b20691a296f85c520e94b768e5ae7dc9 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e7\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_d5df5d410996565ac7c07eb49c618394 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5a457ddf06893d89a54e184839309db5 = $(`<div id="html_5a457ddf06893d89a54e184839309db5" style="width: 100.0%; height: 100.0%;">#7 | idx=4 | Vernissage Market, Yerevan, Armenia</div>`)[0];
+                popup_d5df5d410996565ac7c07eb49c618394.setContent(html_5a457ddf06893d89a54e184839309db5);
+            
+        
+
+        marker_a48db9cda98bed096be4ee55c88f0658.bindPopup(popup_d5df5d410996565ac7c07eb49c618394)
+        ;
+
+        
+    
+    
+            marker_a48db9cda98bed096be4ee55c88f0658.bindTooltip(
+                `<div>
+                     #7 | idx=4 | Vernissage Market, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a48db9cda98bed096be4ee55c88f0658.setIcon(div_icon_b20691a296f85c520e94b768e5ae7dc9);
+            
+    
+            var marker_0628b048c32e7975282d6a961b6c00dd = L.marker(
+                [40.17207336425781, 44.51687240600586],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_c97fb79e6984b88baa65a79c13a5bc4a = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e8\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_8682591ca3a8af93038f66c8376a33d3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_328f1d94c376eb756e29eacb9eb70b22 = $(`<div id="html_328f1d94c376eb756e29eacb9eb70b22" style="width: 100.0%; height: 100.0%;">#8 | idx=7 | Saint Gregory the Illuminator Cathedral, Yerevan, Armenia</div>`)[0];
+                popup_8682591ca3a8af93038f66c8376a33d3.setContent(html_328f1d94c376eb756e29eacb9eb70b22);
+            
+        
+
+        marker_0628b048c32e7975282d6a961b6c00dd.bindPopup(popup_8682591ca3a8af93038f66c8376a33d3)
+        ;
+
+        
+    
+    
+            marker_0628b048c32e7975282d6a961b6c00dd.bindTooltip(
+                `<div>
+                     #8 | idx=7 | Saint Gregory the Illuminator Cathedral, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0628b048c32e7975282d6a961b6c00dd.setIcon(div_icon_c97fb79e6984b88baa65a79c13a5bc4a);
+            
+    
+            var marker_e46c9d088c0e481f378b1134ec40e755 = L.marker(
+                [40.167396545410156, 44.51494216918945],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_4e237a0735f5a5557acc3ae4ca192a5b = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e9\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_b146d3a5b375cb172a49f15bbc02ffab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b3ec9abd82e4016281c6f505505ddc73 = $(`<div id="html_b3ec9abd82e4016281c6f505505ddc73" style="width: 100.0%; height: 100.0%;">#9 | idx=19 | GUM Market, Yerevan, Armenia</div>`)[0];
+                popup_b146d3a5b375cb172a49f15bbc02ffab.setContent(html_b3ec9abd82e4016281c6f505505ddc73);
+            
+        
+
+        marker_e46c9d088c0e481f378b1134ec40e755.bindPopup(popup_b146d3a5b375cb172a49f15bbc02ffab)
+        ;
+
+        
+    
+    
+            marker_e46c9d088c0e481f378b1134ec40e755.bindTooltip(
+                `<div>
+                     #9 | idx=19 | GUM Market, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e46c9d088c0e481f378b1134ec40e755.setIcon(div_icon_4e237a0735f5a5557acc3ae4ca192a5b);
+            
+    
+            var marker_c52ec58df553a776633fdf44d2f46c13 = L.marker(
+                [40.17788314819336, 44.50556182861328],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_8d60932cb9fc3fbb8d403b6d453c714b = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e10\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_d5db8eeabeb797184abe6bbcbef58e8b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8130f96b6048be2d72744fa02431a845 = $(`<div id="html_8130f96b6048be2d72744fa02431a845" style="width: 100.0%; height: 100.0%;">#10 | idx=8 | Blue Mosque, Yerevan, Armenia</div>`)[0];
+                popup_d5db8eeabeb797184abe6bbcbef58e8b.setContent(html_8130f96b6048be2d72744fa02431a845);
+            
+        
+
+        marker_c52ec58df553a776633fdf44d2f46c13.bindPopup(popup_d5db8eeabeb797184abe6bbcbef58e8b)
+        ;
+
+        
+    
+    
+            marker_c52ec58df553a776633fdf44d2f46c13.bindTooltip(
+                `<div>
+                     #10 | idx=8 | Blue Mosque, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c52ec58df553a776633fdf44d2f46c13.setIcon(div_icon_8d60932cb9fc3fbb8d403b6d453c714b);
+            
+    
+            var marker_547d14e53528777afa2003741773cb24 = L.marker(
+                [40.17939758300781, 44.48830795288086],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_a9855bb18e2fbab4187e82212edcb6be = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e11\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_6cc35d3b4690549d00aa9ba8dd4b1309 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f16b8e83addbd4afb25b4245f590bbc = $(`<div id="html_8f16b8e83addbd4afb25b4245f590bbc" style="width: 100.0%; height: 100.0%;">#11 | idx=14 | Dalma Garden Mall, Yerevan, Armenia</div>`)[0];
+                popup_6cc35d3b4690549d00aa9ba8dd4b1309.setContent(html_8f16b8e83addbd4afb25b4245f590bbc);
+            
+        
+
+        marker_547d14e53528777afa2003741773cb24.bindPopup(popup_6cc35d3b4690549d00aa9ba8dd4b1309)
+        ;
+
+        
+    
+    
+            marker_547d14e53528777afa2003741773cb24.bindTooltip(
+                `<div>
+                     #11 | idx=14 | Dalma Garden Mall, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_547d14e53528777afa2003741773cb24.setIcon(div_icon_a9855bb18e2fbab4187e82212edcb6be);
+            
+    
+            var marker_c940d4758be739b2e7db352651270a51 = L.marker(
+                [40.176361083984375, 44.49641418457031],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_62923693445829e5cef5d4167a579637 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e12\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_6386c03b650b7806cffc7e7a5c121c20 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b41d07a5c8355ccd262f564eedc7f057 = $(`<div id="html_b41d07a5c8355ccd262f564eedc7f057" style="width: 100.0%; height: 100.0%;">#12 | idx=10 | Yerevan Brandy Company, Yerevan, Armenia</div>`)[0];
+                popup_6386c03b650b7806cffc7e7a5c121c20.setContent(html_b41d07a5c8355ccd262f564eedc7f057);
+            
+        
+
+        marker_c940d4758be739b2e7db352651270a51.bindPopup(popup_6386c03b650b7806cffc7e7a5c121c20)
+        ;
+
+        
+    
+    
+            marker_c940d4758be739b2e7db352651270a51.bindTooltip(
+                `<div>
+                     #12 | idx=10 | Yerevan Brandy Company, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c940d4758be739b2e7db352651270a51.setIcon(div_icon_62923693445829e5cef5d4167a579637);
+            
+    
+            var marker_7af9f5cd5fd4d7eea1d2b8411f807ff5 = L.marker(
+                [40.178897857666016, 44.50006866455078],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_f2ff86b7086999a2fb758a324e3cb3b7 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e13\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_c737fbc184c9cb4b71b620dcaaa0ca18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1443b8dc3da4546e6d93b2b511786a01 = $(`<div id="html_1443b8dc3da4546e6d93b2b511786a01" style="width: 100.0%; height: 100.0%;">#13 | idx=11 | Parajanov Museum, Yerevan, Armenia</div>`)[0];
+                popup_c737fbc184c9cb4b71b620dcaaa0ca18.setContent(html_1443b8dc3da4546e6d93b2b511786a01);
+            
+        
+
+        marker_7af9f5cd5fd4d7eea1d2b8411f807ff5.bindPopup(popup_c737fbc184c9cb4b71b620dcaaa0ca18)
+        ;
+
+        
+    
+    
+            marker_7af9f5cd5fd4d7eea1d2b8411f807ff5.bindTooltip(
+                `<div>
+                     #13 | idx=11 | Parajanov Museum, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7af9f5cd5fd4d7eea1d2b8411f807ff5.setIcon(div_icon_f2ff86b7086999a2fb758a324e3cb3b7);
+            
+    
+            var marker_8457b068cc57bde832d70f4e1194d079 = L.marker(
+                [40.18592071533203, 44.48491287231445],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_8e5ba4f54822e3964b1040cd647f1841 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e14\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_82eecaf94cbb225e930e3c1501827f7f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_25810e7f83576ac115417e699e739c41 = $(`<div id="html_25810e7f83576ac115417e699e739c41" style="width: 100.0%; height: 100.0%;">#14 | idx=5 | Tsitsernakaberd Memorial, Yerevan, Armenia</div>`)[0];
+                popup_82eecaf94cbb225e930e3c1501827f7f.setContent(html_25810e7f83576ac115417e699e739c41);
+            
+        
+
+        marker_8457b068cc57bde832d70f4e1194d079.bindPopup(popup_82eecaf94cbb225e930e3c1501827f7f)
+        ;
+
+        
+    
+    
+            marker_8457b068cc57bde832d70f4e1194d079.bindTooltip(
+                `<div>
+                     #14 | idx=5 | Tsitsernakaberd Memorial, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8457b068cc57bde832d70f4e1194d079.setIcon(div_icon_8e5ba4f54822e3964b1040cd647f1841);
+            
+    
+            var marker_c32e55c2a2ebbc4b4ffff89a58231ca4 = L.marker(
+                [40.19142532348633, 44.51556396484375],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_f6e38d8f60e7f7f59d31edf63c5687d5 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e15\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_255c0d16b2f198b3af5b96ef50a0f45d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c3b4bad2b796844e76036248b8fedf1 = $(`<div id="html_2c3b4bad2b796844e76036248b8fedf1" style="width: 100.0%; height: 100.0%;">#15 | idx=1 | Cascade Complex, Yerevan, Armenia</div>`)[0];
+                popup_255c0d16b2f198b3af5b96ef50a0f45d.setContent(html_2c3b4bad2b796844e76036248b8fedf1);
+            
+        
+
+        marker_c32e55c2a2ebbc4b4ffff89a58231ca4.bindPopup(popup_255c0d16b2f198b3af5b96ef50a0f45d)
+        ;
+
+        
+    
+    
+            marker_c32e55c2a2ebbc4b4ffff89a58231ca4.bindTooltip(
+                `<div>
+                     #15 | idx=1 | Cascade Complex, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c32e55c2a2ebbc4b4ffff89a58231ca4.setIcon(div_icon_f6e38d8f60e7f7f59d31edf63c5687d5);
+            
+    
+            var marker_49274d07a9334e94e8109455d3f5983c = L.marker(
+                [40.21085739135742, 44.55683517456055],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_e66363952d329183f47539002e9c46d6 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e16\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_cd4cd90b9dc1c28c181451b4c41962a3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d521e8aa560e78e8a5341142dd356bc0 = $(`<div id="html_d521e8aa560e78e8a5341142dd356bc0" style="width: 100.0%; height: 100.0%;">#16 | idx=15 | Yerevan Botanical Garden, Yerevan, Armenia</div>`)[0];
+                popup_cd4cd90b9dc1c28c181451b4c41962a3.setContent(html_d521e8aa560e78e8a5341142dd356bc0);
+            
+        
+
+        marker_49274d07a9334e94e8109455d3f5983c.bindPopup(popup_cd4cd90b9dc1c28c181451b4c41962a3)
+        ;
+
+        
+    
+    
+            marker_49274d07a9334e94e8109455d3f5983c.bindTooltip(
+                `<div>
+                     #16 | idx=15 | Yerevan Botanical Garden, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_49274d07a9334e94e8109455d3f5983c.setIcon(div_icon_e66363952d329183f47539002e9c46d6);
+            
+    
+            var marker_6103f2b6f17b9f7260e99abf45b98eae = L.marker(
+                [40.1947135925293, 44.551536560058594],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_f90e6f411334f6537bb0f3b1426d5a81 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e17\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_831434dd2bfd6f8e0e7aa37f2a08cc1b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_474c54ed28d9bee63c0c1332b44b5388 = $(`<div id="html_474c54ed28d9bee63c0c1332b44b5388" style="width: 100.0%; height: 100.0%;">#17 | idx=13 | Yerevan Zoo, Yerevan, Armenia</div>`)[0];
+                popup_831434dd2bfd6f8e0e7aa37f2a08cc1b.setContent(html_474c54ed28d9bee63c0c1332b44b5388);
+            
+        
+
+        marker_6103f2b6f17b9f7260e99abf45b98eae.bindPopup(popup_831434dd2bfd6f8e0e7aa37f2a08cc1b)
+        ;
+
+        
+    
+    
+            marker_6103f2b6f17b9f7260e99abf45b98eae.bindTooltip(
+                `<div>
+                     #17 | idx=13 | Yerevan Zoo, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6103f2b6f17b9f7260e99abf45b98eae.setIcon(div_icon_f90e6f411334f6537bb0f3b1426d5a81);
+            
+    
+            var marker_94f8888c4a9d819cbf1e2d8458476132 = L.marker(
+                [40.14030456542969, 44.53814697265625],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_77f11330e9ea21e7a1d575ae62a96fd3 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e18\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_89d12ef6dc48ac40d8367e67bccd1df6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d6b3d3fc2c31daeed46b67f4fbd9f9f6 = $(`<div id="html_d6b3d3fc2c31daeed46b67f4fbd9f9f6" style="width: 100.0%; height: 100.0%;">#18 | idx=6 | Erebuni Fortress, Yerevan, Armenia</div>`)[0];
+                popup_89d12ef6dc48ac40d8367e67bccd1df6.setContent(html_d6b3d3fc2c31daeed46b67f4fbd9f9f6);
+            
+        
+
+        marker_94f8888c4a9d819cbf1e2d8458476132.bindPopup(popup_89d12ef6dc48ac40d8367e67bccd1df6)
+        ;
+
+        
+    
+    
+            marker_94f8888c4a9d819cbf1e2d8458476132.bindTooltip(
+                `<div>
+                     #18 | idx=6 | Erebuni Fortress, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_94f8888c4a9d819cbf1e2d8458476132.setIcon(div_icon_77f11330e9ea21e7a1d575ae62a96fd3);
+            
+    
+            var marker_897e56f0e025f1674beca8b7fe0fdde7 = L.marker(
+                [40.196327209472656, 44.52208709716797],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_78dd44ab2fdd28ef526d256158d4640b = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e19\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_552971270d943ea04eea5a6f9efa4e86 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_82f940f95328ed83829ef02228e8a18e = $(`<div id="html_82f940f95328ed83829ef02228e8a18e" style="width: 100.0%; height: 100.0%;">#19 | idx=12 | Victory Park (Mother Armenia), Yerevan, Armenia</div>`)[0];
+                popup_552971270d943ea04eea5a6f9efa4e86.setContent(html_82f940f95328ed83829ef02228e8a18e);
+            
+        
+
+        marker_897e56f0e025f1674beca8b7fe0fdde7.bindPopup(popup_552971270d943ea04eea5a6f9efa4e86)
+        ;
+
+        
+    
+    
+            marker_897e56f0e025f1674beca8b7fe0fdde7.bindTooltip(
+                `<div>
+                     #19 | idx=12 | Victory Park (Mother Armenia), Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_897e56f0e025f1674beca8b7fe0fdde7.setIcon(div_icon_78dd44ab2fdd28ef526d256158d4640b);
+            
+    
+            var marker_65023c90309140ac0f8adf79b6e31b0b = L.marker(
+                [40.192081451416016, 44.521060943603516],
+                {
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            var div_icon_36668056ee76a7d9fb00065fac9707e4 = L.divIcon({
+  "html": "\n    \u003cdiv style=\"\n        width: 28px; height: 28px;\n        border-radius: 14px;\n        background: #2b6cb0;\n        color: white;\n        text-align: center;\n        line-height: 28px;\n        font-weight: 700;\n        font-size: 13px;\n        border: 2px solid white;\n        box-shadow: 0 2px 6px rgba(0,0,0,0.25);\n    \"\u003e20\u003c/div\u003e\n    ",
+  "className": "empty",
+});
+        
+    
+        var popup_75c95d508006a3c2f1e94a8e81a8a342 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3655e2701858d4c3d84ebf7200cced3b = $(`<div id="html_3655e2701858d4c3d84ebf7200cced3b" style="width: 100.0%; height: 100.0%;">#20 | idx=2 | Matenadaran, Yerevan, Armenia</div>`)[0];
+                popup_75c95d508006a3c2f1e94a8e81a8a342.setContent(html_3655e2701858d4c3d84ebf7200cced3b);
+            
+        
+
+        marker_65023c90309140ac0f8adf79b6e31b0b.bindPopup(popup_75c95d508006a3c2f1e94a8e81a8a342)
+        ;
+
+        
+    
+    
+            marker_65023c90309140ac0f8adf79b6e31b0b.bindTooltip(
+                `<div>
+                     #20 | idx=2 | Matenadaran, Yerevan, Armenia
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_65023c90309140ac0f8adf79b6e31b0b.setIcon(div_icon_36668056ee76a7d9fb00065fac9707e4);
+            
+    
+            var poly_line_314fe256a87e0d849ba69b710b152f8a = L.polyline(
+                [[40.1783814, 44.512607], [40.1781467, 44.5123024], [40.1781365, 44.5122022], [40.1778516, 44.5119717], [40.1777988, 44.5120054], [40.177204, 44.5127185], [40.1771816, 44.5128789], [40.1773399, 44.5131721], [40.1774325, 44.5131932], [40.1776555, 44.5135102], [40.1782104, 44.514473], [40.1782104, 44.514473], [40.1785835, 44.5151198], [40.178632, 44.5150507], [40.178632, 44.5150507], [40.1794553, 44.5138692], [40.1807668, 44.5119935], [40.1820585, 44.5135918], [40.1812075, 44.5148004], [40.1811095, 44.5149355], [40.1811095, 44.5149355], [40.1811908, 44.514914], [40.1817857, 44.5155801], [40.1823318, 44.5156736], [40.1832079, 44.5150104], [40.1837256, 44.5156424], [40.184295, 44.516297], [40.184295, 44.516297], [40.1837256, 44.5156424], [40.1845653, 44.5144556], [40.184809, 44.5141141], [40.1854572, 44.5132057], [40.1868623, 44.5148828], [40.1868623, 44.5148828], [40.1870581, 44.5151248], [40.187107, 44.5151942], [40.1870595, 44.5152318], [40.1849856, 44.5171127], [40.1841341, 44.5182087], [40.1836665, 44.5188171], [40.1831664, 44.5182368], [40.1824613, 44.5174186], [40.1824387, 44.5173922], [40.1807676, 44.5154329], [40.1794553, 44.5138692], [40.1789455, 44.5132526], [40.1783814, 44.512607], [40.1781467, 44.5123024], [40.1781365, 44.5122022], [40.1778516, 44.5119717], [40.1777988, 44.5120054], [40.177204, 44.5127185], [40.1771816, 44.5128789], [40.1769861, 44.5131815], [40.1761503, 44.5138443], [40.1757214, 44.5138228], [40.1734401, 44.5136681], [40.1731624, 44.5136489], [40.1731963, 44.5138071], [40.1732329, 44.5140854], [40.1735194, 44.5163668], [40.1748411, 44.5201707], [40.1748411, 44.5201707], [40.1742867, 44.5211213], [40.1738642, 44.5213976], [40.1720879, 44.5186626], [40.1720879, 44.5186626], [40.170554, 44.5170412], [40.1705367, 44.5170634], [40.1694213, 44.5176288], [40.1673858, 44.5166969], [40.1671482, 44.5154769], [40.1671482, 44.5154769], [40.1680714, 44.5152922], [40.1691139, 44.5154033], [40.1691792, 44.5156326], [40.1692024, 44.5156159], [40.1691904, 44.5135415], [40.1712775, 44.5136995], [40.1731963, 44.5138071], [40.1734586, 44.5138198], [40.1734401, 44.5136681], [40.1732276, 44.5131707], [40.1725758, 44.5117698], [40.1724604, 44.5116085], [40.1723956, 44.5114576], [40.1713195, 44.5089472], [40.1713837, 44.5083086], [40.174391, 44.505895], [40.1748607, 44.5054867], [40.1759561, 44.5045737], [40.17709, 44.503641], [40.1774875, 44.5037886], [40.1782286, 44.5045649], [40.1782286, 44.5045649], [40.1794047, 44.5059575], [40.1794513, 44.5060143], [40.1795231, 44.5059519], [40.1794765, 44.5058952], [40.1783808, 44.5046181], [40.1748017, 44.501558], [40.1743316, 44.5009212], [40.1742166, 44.500613], [40.1756358, 44.4987414], [40.1759452, 44.4986668], [40.1763058, 44.4986762], [40.1765643, 44.4985729], [40.1787315, 44.4920658], [40.1787681, 44.4919107], [40.1786495, 44.4916818], [40.1786495, 44.4916818], [40.1785389, 44.4916653], [40.1783904, 44.4920068], [40.1784109, 44.4920588], [40.1785652, 44.4952087], [40.1782552, 44.4957838], [40.1774293, 44.4946785], [40.1766741, 44.4948769], [40.1760821, 44.4951836], [40.1760821, 44.4951836], [40.1766741, 44.4948769], [40.1774293, 44.4946785], [40.1782552, 44.4957838], [40.1785652, 44.4952087], [40.1784109, 44.4920588], [40.1784942, 44.4921504], [40.1759963, 44.4984719], [40.1758494, 44.4985105], [40.1757292, 44.4985567], [40.1755634, 44.4986333], [40.1741723, 44.5004857], [40.1741227, 44.5007522], [40.1742554, 44.5010489], [40.174421, 44.5012783], [40.1747209, 44.5016397], [40.1771108, 44.5032179], [40.1772139, 44.5032922], [40.1772741, 44.5033108], [40.1774607, 44.5032756], [40.1776077, 44.5032178], [40.1783313, 44.5026045], [40.1793015, 44.5017755], [40.1821559, 44.4992698], [40.1838102, 44.5006052], [40.1838319, 44.5006395], [40.1838629, 44.5005788], [40.183837, 44.500548], [40.1806745, 44.499064], [40.1797878, 44.5000808], [40.1786375, 44.5004263], [40.1786375, 44.5004263], [40.1797878, 44.5000808], [40.1792449, 44.5016848], [40.1784075, 44.5023704], [40.1775005, 44.5031159], [40.1771585, 44.5031187], [40.1764251, 44.5022552], [40.1748017, 44.501558], [40.1743316, 44.5009212], [40.1742166, 44.500613], [40.1756358, 44.4987414], [40.1759452, 44.4986668], [40.1763058, 44.4986762], [40.1765643, 44.4985729], [40.1787315, 44.4920658], [40.1787681, 44.4919107], [40.1817307, 44.4861943], [40.1815081, 44.4834481], [40.1817568, 44.4831883], [40.1825682, 44.482926], [40.1825682, 44.482926], [40.1822483, 44.4817927], [40.187228, 44.4793729], [40.1898288, 44.4795743], [40.1901867, 44.4801713], [40.1902461, 44.4802674], [40.1902615, 44.480293], [40.1925485, 44.484209], [40.193379, 44.4856007], [40.1943724, 44.4873065], [40.1943532, 44.4955107], [40.1939999, 44.4973112], [40.1929321, 44.4990197], [40.1921154, 44.5044387], [40.192109, 44.5044947], [40.1920039, 44.5055447], [40.1917622, 44.507617], [40.1918749, 44.5076269], [40.1930097, 44.5078181], [40.1929076, 44.5097217], [40.1913323, 44.5148388], [40.1913323, 44.5148388], [40.1929076, 44.5097217], [40.1923147, 44.5096154], [40.1916318, 44.5094929], [40.1918749, 44.5076269], [40.1917622, 44.507617], [40.1905026, 44.5121946], [40.1897229, 44.512942], [40.1884026, 44.5140971], [40.1883469, 44.5141446], [40.1883534, 44.5143082], [40.1882459, 44.5163282], [40.1882292, 44.5164675], [40.187227, 44.5197745], [40.1879657, 44.5206272], [40.1893301, 44.5222215], [40.1893969, 44.5223728], [40.1918415, 44.5255853], [40.1916956, 44.5277719], [40.1915097, 44.5277925], [40.1913584, 44.5279824], [40.1914468, 44.5284597], [40.191585, 44.528535], [40.1916563, 44.5292753], [40.1924441, 44.5321437], [40.1927917, 44.5333399], [40.193304, 44.5342034], [40.1945541, 44.5434489], [40.2042533, 44.5569906], [40.2110868, 44.5616635], [40.2110868, 44.5616635], [40.213796, 44.5626567], [40.2139856, 44.5637952], [40.2134381, 44.5642005], [40.2129453, 44.5645611], [40.2123594, 44.5650026], [40.2107721, 44.5661736], [40.2105283, 44.5656206], [40.2098799, 44.5660941], [40.2085225, 44.5642557], [40.2079706, 44.5647045], [40.2075438, 44.5637382], [40.2059558, 44.5647952], [40.2047997, 44.5654927], [40.2029636, 44.5650986], [40.2029487, 44.5649525], [40.2008382, 44.5660669], [40.2001233, 44.5664424], [40.1983532, 44.5673464], [40.1977849, 44.565577], [40.1962665, 44.5635914], [40.1962229, 44.5634083], [40.1961257, 44.5635296], [40.1958007, 44.5634677], [40.1937001, 44.5622568], [40.1892843, 44.5576738], [40.1909337, 44.5511145], [40.1909337, 44.5511145], [40.191149, 44.549516], [40.1910296, 44.5466805], [40.1901059, 44.5472712], [40.1891062, 44.548035], [40.1885084, 44.5467279], [40.1882932, 44.5463822], [40.1880027, 44.5466681], [40.1863575, 44.5454545], [40.1867758, 44.5443595], [40.185287, 44.5430458], [40.1811131, 44.540624], [40.1756827, 44.5382145], [40.1744897, 44.5381705], [40.1743695, 44.5381932], [40.1674293, 44.5360874], [40.1650588, 44.5345533], [40.1640233, 44.5338678], [40.1625466, 44.5330104], [40.1624344, 44.533004], [40.1623166, 44.5334132], [40.1621377, 44.5391483], [40.1611078, 44.5402043], [40.1591547, 44.5404347], [40.1563446, 44.5406717], [40.1515209, 44.533578], [40.1510238, 44.5310621], [40.150963, 44.5307489], [40.1507654, 44.529686], [40.1506394, 44.52979], [40.1497092, 44.5314378], [40.1496296, 44.5317202], [40.1493434, 44.5320618], [40.147993, 44.5334373], [40.1468419, 44.5346015], [40.1459442, 44.5343322], [40.145011, 44.5340004], [40.1441247, 44.5336604], [40.14328, 44.53336], [40.1426142, 44.5331488], [40.1423465, 44.5330495], [40.1414253, 44.5327283], [40.1412555, 44.5326923], [40.1412076, 44.5334288], [40.1411935, 44.5336462], [40.1409286, 44.5342823], [40.140378, 44.5353965], [40.1399853, 44.5358174], [40.1399853, 44.5358174], [40.140378, 44.5353965], [40.1415593, 44.5341293], [40.1420741, 44.5343266], [40.1422461, 44.5341998], [40.1424547, 44.5332156], [40.1426142, 44.5331488], [40.14328, 44.53336], [40.1441247, 44.5336604], [40.145011, 44.5340004], [40.1459442, 44.5343322], [40.1468419, 44.5346015], [40.147993, 44.5334373], [40.1493434, 44.5320618], [40.1496296, 44.5317202], [40.1497092, 44.5314378], [40.1506394, 44.52979], [40.1507654, 44.529686], [40.1515947, 44.5289698], [40.1520658, 44.5260915], [40.154392, 44.5231489], [40.1550388, 44.5232024], [40.1551346, 44.5230934], [40.1552293, 44.5218377], [40.1553305, 44.5213024], [40.1555573, 44.5207023], [40.1559333, 44.5201019], [40.1566669, 44.5192687], [40.1568703, 44.5190239], [40.1596091, 44.5173961], [40.1602066, 44.5173443], [40.1619712, 44.5166886], [40.1626621, 44.5163984], [40.1637187, 44.5159756], [40.1649314, 44.5154716], [40.1655854, 44.5151855], [40.1656787, 44.5155588], [40.1664209, 44.5156788], [40.1671482, 44.5154769], [40.1680714, 44.5152922], [40.1691139, 44.5154033], [40.1691792, 44.5156326], [40.1703609, 44.516939], [40.1705367, 44.5170634], [40.1720766, 44.5186761], [40.1738062, 44.5214198], [40.174175, 44.5218923], [40.1746549, 44.5224359], [40.1780974, 44.524571], [40.1788038, 44.5248087], [40.1789641, 44.5248321], [40.1819267, 44.5251646], [40.1827514, 44.52503], [40.183032, 44.5249478], [40.1839246, 44.5246294], [40.1843258, 44.5244375], [40.1843861, 44.5243966], [40.1857192, 44.5235092], [40.1867026, 44.522519], [40.188072, 44.5241197], [40.1881581, 44.5242163], [40.1901553, 44.5265415], [40.1913584, 44.5279824], [40.1914468, 44.5284597], [40.191585, 44.528535], [40.1917766, 44.5284881], [40.1920327, 44.5285659], [40.1922361, 44.5266114], [40.1927478, 44.5261362], [40.1935206, 44.5196087], [40.1954465, 44.5162652], [40.1957314, 44.5165961], [40.1958025, 44.5166724], [40.1991062, 44.5198288], [40.1989572, 44.5201865], [40.1978834, 44.5229985], [40.1978834, 44.5229985], [40.1989572, 44.5201865], [40.1991062, 44.5198288], [40.1991941, 44.5196643], [40.196236, 44.5168194], [40.1960637, 44.5166517], [40.1959014, 44.5164949], [40.1954465, 44.5162652], [40.1935206, 44.5196087], [40.1927478, 44.5261362], [40.192437, 44.525981], [40.1931581, 44.5250968], [40.1920989, 44.5254333], [40.1894439, 44.5222858], [40.1901243, 44.5208457], [40.1902624, 44.5204881], [40.1905595, 44.5196056], [40.1908013, 44.5194094], [40.1918822, 44.522559], [40.1918822, 44.522559], [40.1908013, 44.5194094], [40.1905359, 44.5191711], [40.190223, 44.5187114], [40.1891271, 44.5173846], [40.1882932, 44.5163837], [40.1882459, 44.5163282], [40.1873651, 44.5152403], [40.1872339, 44.5150821], [40.187107, 44.5151942], [40.1870595, 44.5152318], [40.1849856, 44.5171127], [40.1841341, 44.5182087], [40.1836665, 44.5188171], [40.1831664, 44.5182368], [40.1824613, 44.5174186], [40.1824387, 44.5173922], [40.1807676, 44.5154329], [40.1794553, 44.5138692], [40.1789455, 44.5132526], [40.1783814, 44.512607]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.9, "smoothFactor": 1.0, "stroke": true, "weight": 6}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            poly_line_314fe256a87e0d849ba69b710b152f8a.setText(
+                "\u25b6",
+                {
+  "repeat": true,
+  "center": false,
+  "below": false,
+  "offset": 7,
+  "orientation": 0,
+  "attributes": {
+  "font-size": "14",
+  "fill": "black",
+  "opacity": "0.7",
+},
+}
+            );
+        
+    
+            var poly_line_8ba5106c0a86697d8e03d9b6e62ebf08 = L.polyline(
+                [[40.17802429199219, 44.51287841796875], [40.17851257324219, 44.51386260986328], [40.17882537841797, 44.514286041259766], [40.18068313598633, 44.51451873779297], [40.18451690673828, 44.515785217285156], [40.18659973144531, 44.515201568603516], [40.17462921142578, 44.5200080871582], [40.17207336425781, 44.51687240600586], [40.167396545410156, 44.51494216918945], [40.17788314819336, 44.50556182861328], [40.17939758300781, 44.48830795288086], [40.176361083984375, 44.49641418457031], [40.178897857666016, 44.50006866455078], [40.18592071533203, 44.48491287231445], [40.19142532348633, 44.51556396484375], [40.21085739135742, 44.55683517456055], [40.1947135925293, 44.551536560058594], [40.14030456542969, 44.53814697265625], [40.196327209472656, 44.52208709716797], [40.192081451416016, 44.521060943603516], [40.17802429199219, 44.51287841796875]],
+                {"bubblingMouseEvents": true, "color": "#3388ff", "dashArray": "6,8", "dashOffset": null, "fill": false, "fillColor": "#3388ff", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.25, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+        
+    
+            map_b9d4ba73cdc1cf2be18812c526c88923.fitBounds(
+                [[40.1399853, 44.4793729], [40.2139856, 44.5673464]],
+                {"padding": [20, 20]}
+            );
+        
+    
+            var layer_control_56e62232f933265088b9681d7bf47517_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_8675e934b74465b9562bf23852660664,
+                    "Light (Positron)" : tile_layer_f863cd796d13ae832022c1f57f11de64,
+                    "OpenStreetMap" : tile_layer_2f1dacb705ab6600d479633aabe1c659,
+                },
+                overlays :  {
+                },
+            };
+            let layer_control_56e62232f933265088b9681d7bf47517 = L.control.layers(
+                layer_control_56e62232f933265088b9681d7bf47517_layers.base_layers,
+                layer_control_56e62232f933265088b9681d7bf47517_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b9d4ba73cdc1cf2be18812c526c88923);
+
+        
+</script>
+</html>
